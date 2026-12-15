@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-021755-2641-MersenneNumbersHaveThirdOrderBertrandProperty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9ed18785833882b91bc9f8207adbd7340cb028567be12a8976f5de83a44c8ac3",
+      "source": {
+        "revision": "c30f6f2d958d6ca64fe88cf553e67d9217137b32",
+        "path": "README.md",
+        "sha256": "99cf8c3dfd6699980de44df98320413ff91c9bbdc4257716d641fc74d341749b",
+        "authors": [
+          "Lawrence E. Greenfield",
+          "Stephen J. Greenfield"
+        ],
+        "locator": "Conjectures, the unnumbered question about the linear recurrence following Conjecture 3, and Definition 3",
+        "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed the question and gave the closed form of the recurrence in the 1998 journal article."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the sequence $a_n=2^n-1$ have the third-order combinatorial Bertrand property? Equivalently, for every positive integer $k$, can the entire prefix $a_1,\\ldots,a_{3k}$ be partitioned into $k$ disjoint triples, each with a prime sum?",
+          "title": "Third-order combinatorial Bertrand property of the Mersenne numbers",
+          "value": "This question tests whether every prefix of the appropriate length in an exponentially growing sequence can be partitioned into triples with prime sums."
+        },
+        "zh": {
+          "statement": "数列 $a_n=2^n-1$ 是否具有三阶组合伯特兰性质？也就是说，是否对每个正整数 $k$，都能将整个前缀 $a_1,\\ldots,a_{3k}$ 分成 $k$ 个互不相交的三元组，且每组三项之和均为素数？",
+          "title": "梅森数列的三阶组合伯特兰性质",
+          "value": "这道题检验一个指数增长数列的每个长度为三的倍数的前缀，能否完整分成和值为素数的三元组。"
+        }
+      }
+    }
+  }
 }
