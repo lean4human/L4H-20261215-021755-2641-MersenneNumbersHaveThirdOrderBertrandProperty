@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the sequence $a_n=2^n-1$",
+      "id": "mersenne-sequence",
+      "lean_fragment": "(2 : ℕ) ^ ((partition (group, slot)).val + 1) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $k$",
+      "id": "positive-group-count",
+      "lean_fragment": "∀ k : ℕ, 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the entire prefix $a_1,\\ldots,a_{3k}$",
+      "id": "entire-prefix",
+      "lean_fragment": "Fin (3 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be partitioned into $k$ disjoint triples",
+      "id": "disjoint-triples",
+      "lean_fragment": "∃ partition : (Fin k × Fin 3) ≃ Fin (3 * k),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each with a prime sum?",
+      "id": "prime-sum-in-every-triple",
+      "lean_fragment": "∀ group : Fin k,\n        Nat.Prime (Finset.univ.sum fun slot : Fin 3 =>\n          (2 : ℕ) ^ ((partition (group, slot)).val + 1) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c30f6f2d958d6ca64fe88cf553e67d9217137b32",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses a bijection between group slots and prefix positions. It requires every position to be used exactly once and the sum in every triple to be prime, for each positive number of groups.",
+      "credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed the question and gave the closed form of the recurrence in their 1998 article. The Lean4Human preparation supplies the Lean statement.",
+      "motivation": "Greenfield and Greenfield extend prime-sum pairing to groups of higher fixed size. They ask whether every prefix of the appropriate length in this exponentially growing sequence can be divided into triples with prime sums.",
+      "statement": "Does the sequence $a_n=2^n-1$ have the third-order combinatorial Bertrand property? Equivalently, for every positive integer $k$, can the entire prefix $a_1,\\ldots,a_{3k}$ be partitioned into $k$ disjoint triples, each with a prime sum?",
+      "title": "Third-order combinatorial Bertrand property of the Mersenne numbers"
+    },
+    "zh": {
+      "contribution": "形式陈述用双射连接组内位置和前缀下标，对每个正整数的组数要求每项恰好用一次，且每个三元组的和都是素数。",
+      "credit": "Lawrence E. Greenfield 与 Stephen J. Greenfield 在一九九八年的论文中提出问题并给出递推的闭式。Lean4Human 的准备工作提供了 Lean 命题。",
+      "motivation": "两位 Greenfield 将素和配对推广到其他固定大小的分组，并询问这个指数增长数列的每个长度为三的倍数的前缀能否分成和值为素数的三元组。",
+      "statement": "数列 $a_n=2^n-1$ 是否具有三阶组合伯特兰性质？也就是说，是否对每个正整数 $k$，都能将整个前缀 $a_1,\\ldots,a_{3k}$ 分成 $k$ 个互不相交的三元组，且每组三项之和均为素数？",
+      "title": "梅森数列的三阶组合伯特兰性质"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-021755-2641-MersenneNumbersHaveThirdOrderBertrandProperty",
+  "review_scope": {
+    "boundary_cases": "k = 1 的唯一一组含 a₁、a₂、a₃，和为 11。k = 0 时前提为假，若允许空前缀，该前缀也有唯一的空分组。末项的零基下标 3k−1 转为指数 3k。",
+    "correspondence": {
+      "conclusion": "对每个正整数 k，前 3k 项都恰好使用一次，组成 k 个各有三项的组，每组三项的和是自然数素数。",
+      "correspondence": "Target 第 4 行量化正自然数 k。第 5 行用从组号与槽号的乘积到前缀下标的双射表示完整分组。第 6 至 8 行遍历所有组，对每组三个槽所对应的数列项求和并要求该和为素数。零基下标加一得到刊本的一基指数。给定刊本中的任意合法分组，可分别枚举组及组内元素来构造该双射。https://github.com/lean4human/L4H-20261215-021755-2641-MersenneNumbersHaveThirdOrderBertrandProperty/blob/c30f6f2d958d6ca64fe88cf553e67d9217137b32/lean/targets/proposition/Target.lean#L3-L8",
+      "definitions": "source.html 第 452 至 458 行的 Definition 3 规定，对每个 k，把前 Nk 项分成 k 个互不相交的 N 元集合，每组元素之和为素数。本题取 N = 3，数列从 a₁ = 1 起，递推 aₙ₊₁ = 2aₙ + 1 确定其全部项。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "hypotheses": "数列和阶数固定。k 是任意正整数，给定 k 后才要求存在该前缀的分组。分组可随 k 改变，各长度的分组无需彼此相容。",
+      "reviewer": "site-review--X2i-l-UBHruVwY81wkhKz2E_WrSAxD1Hx-25z8FFCg",
+      "scope": "审查覆盖冻结的修订 1 和刊本中的线性递推问题。Conjecture 3（第 471 至 472 行）讨论奇数列的最终三阶性质。既有档案的 Conjecture 1（第 405 至 409 行）讨论多项式的最终二元配对。两者是同刊的独立陈述。随附实施件登记本题为开放问题，交付了双语题面和 Lean 命题。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "source_statement": "Lawrence E. Greenfield 与 Stephen J. Greenfield 在 Journal of Integer Sequences 第 1 卷（1998 年）文章 98.1.2 的 Conjectures 一节提出这道未编号问题。固定刊本 source.html 第 482 至 495 行先给出递推和首项，再给出闭式并询问三阶性质。第 491 至 492 行原句为 “Does this sequence have the third order CB property?” https://cs.uwaterloo.ca/journals/JIS/green.html#:~:text=Does%20this%20sequence%20have%20the%20third%20order%20CB%20property%3F"
+    },
+    "dependencies": "Target 导入 Mathlib。有限基数类型 Fin 及其乘积、Equiv 双射、Finset.univ.sum、自然数幂与减法、Nat.Prime 足以表达命题。闭式与递推的等价以及双射与分组的等价通过数学论证静态核对。",
+    "domains": "k 遍历所有正自然数。组号和槽号分别遍历 Fin k 和 Fin 3。Fin (3 * k) 的下标范围为 0 至 3k−1，一基项号为 1 至 3k。数列值、三项和与素性都在自然数中解释。",
+    "nonvacuity": "k = 1 时，三项为 1、3、7，和 11 为素数。k = 2 时，可分为 {1, 3, 15} 与 {7, 31, 63}，和分别为素数 19 与 101，覆盖前六项。",
+    "preparer": "site-publication-c30f6f2d958d6ca64fe88cf553e67d9217137b32",
+    "reviewer": "site-review--X2i-l-UBHruVwY81wkhKz2E_WrSAxD1Hx-25z8FFCg",
+    "source_sha256": "99cf8c3dfd6699980de44df98320413ff91c9bbdc4257716d641fc74d341749b",
+    "target_digest": "9ed18785833882b91bc9f8207adbd7340cb028567be12a8976f5de83a44c8ac3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lawrence E. Greenfield",
+      "Stephen J. Greenfield"
+    ],
+    "locator": "Conjectures, the unnumbered question about the linear recurrence following Conjecture 3, and Definition 3",
+    "path": "README.md",
+    "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed the question and gave the closed form of the recurrence in the 1998 journal article.",
+    "revision": "c30f6f2d958d6ca64fe88cf553e67d9217137b32",
+    "sha256": "99cf8c3dfd6699980de44df98320413ff91c9bbdc4257716d641fc74d341749b"
+  },
+  "source_digest": "99cf8c3dfd6699980de44df98320413ff91c9bbdc4257716d641fc74d341749b",
+  "sources": {
+    "README.md": {
+      "sha256": "99cf8c3dfd6699980de44df98320413ff91c9bbdc4257716d641fc74d341749b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ partition : (Fin k × Fin 3) ≃ Fin (3 * k),\n      ∀ group : Fin k,\n        Nat.Prime (Finset.univ.sum fun slot : Fin 3 =>\n          (2 : ℕ) ^ ((partition (group, slot)).val + 1) - 1)\n",
+    "state": "preparing",
+    "target_digest": "9ed18785833882b91bc9f8207adbd7340cb028567be12a8976f5de83a44c8ac3"
+  },
+  "target_id": "proposition"
+}
