@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "i = 0 得 a₁ = 1。i = 3k−1 得 a₃ₖ = 2³ᵏ−1。自然数减法在这两个端点和中间项均不触发截断。",
+      "clause": "mersenne-sequence",
+      "conclusion": "在每个槽内，Lean 的自然数减一给出通常的正整数值 2ⁱ⁺¹−1。减法位于求和函数体内，每个槽各减去一个单位。",
+      "definitions": "首项满足 2¹−1 = 1。若 aₙ = 2ⁿ−1，则 2aₙ + 1 = 2(2ⁿ−1) + 1 = 2ⁿ⁺¹−1。递推从首项逐项唯一确定数列，因此刊本递推和闭式定义同一数列。",
+      "dependencies": "对应关系依赖 Fin.val 的零基范围、加一映射、自然数幂和自然数减法。",
+      "hypotheses": "i 是小于 3k 的自然数，指数 i + 1 至少为 1，因而幂 2ⁱ⁺¹ 大于 1。",
+      "nonvacuity": "k = 1 时三个下标 0、1、2 各对应一项，按一基项号顺序给出 1、3、7。",
+      "quantifiers": "对每个组号和槽号，partition 产出一个零基下标 i。该槽取固定数列在一基项号 n = i + 1 处的值。",
+      "scope_and_credit": "逐字证据在 README 第 5 行和 Target 第 8 行。README 第 13 行记录初值与递推。递推和闭式由两位 Greenfield 在固定刊本第 485 至 491 行给出。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 包含在全称要求中。k = 0 时 0 < k 为假，若把空前缀也纳入定义，空双射和空的逐组条件自动满足。",
+      "clause": "positive-group-count",
+      "conclusion": "每个正整数 k 都单独要求分组见证。目标的 ∀ k 后直接出现存在量词，保留从第一个前缀开始的全称要求。",
+      "definitions": "正整数 k 对应满足 0 < k 的自然数。Definition 3 的 k 同时指定组数和前缀长度 3k。",
+      "dependencies": "正性由自然数次序表达，分组要求的依赖关系由全称量词及其作用域内的存在量词表达。",
+      "hypotheses": "刊本未编号问题沿用 Definition 3 的 for all k。阶数固定为 3，k 无上界。",
+      "nonvacuity": "k = 1 满足前提，唯一一组的和为 11，11 的平方根以下的素数 2、3 均不能整除 11。",
+      "quantifiers": "全称量化 k ∈ ℕ，然后在 0 < k 时要求存在一个该 k 的合法分组。先选 k，再选分组。",
+      "scope_and_credit": "逐字证据在 README 第 5 行和 Target 第 4 行。Greenfield 与 Greenfield 的 Definition 3 提供全称要求。同文 Conjecture 3 的 eventually 修饰它关于奇数列的另一项陈述。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰好包含 i = 0 与 i = 3k−1，分别得到首项和末项。i = 3k 无法成为前缀元素。",
+      "clause": "entire-prefix",
+      "conclusion": "对任意 i，用双射的逆像取得一个槽。满射性保证前缀内无遗漏，类型界保证取值均来自指定前缀。",
+      "definitions": "Fin (3 * k) 的元素由数值 i 与界 i < 3k 给定。加一把这些下标双射到从 1 至 3k 的一基项号。",
+      "dependencies": "使用自然数上界、Fin 以及 Equiv 的逆和满射性。",
+      "hypotheses": "partition 是以整个 Fin (3 * k) 为陪域的双射。序列 2ⁿ−1 在正整数项号上严格递增，所以索引分割同时给出由数值组成的集合的分割。",
+      "nonvacuity": "k = 2 时覆盖六项 1、3、7、15、31、63。可取一基项号集合 {1, 2, 4} 与 {3, 5, 6} 来见证完整覆盖。",
+      "quantifiers": "给定每个正整数 k，分组的目标类型包含所有满足 0 ≤ i < 3k 的下标，任一这类 i 都有对应的组和槽。",
+      "scope_and_credit": "逐字证据在 README 第 5 行和 Target 第 5 行。刊本第 455 至 456 行规定从第一项开始一直到第 Nk 项。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 时三个槽必须恰好使用唯一的三个前缀下标。任意组号或组内槽号的重新排列都只改变枚举，素性条件随对应的三元组保留。",
+      "clause": "disjoint-triples",
+      "conclusion": "同一组的三个槽有不同的像，组与组之间不相交。满射性使其并集是整个前缀。反过来，给定任意覆盖全前缀的 k 个不相交三元组，可按最小项号排列各组，再按各组内部项号排列三个元素。用各槽对应的零基下标定义映射，互斥和无重复给出单射，覆盖给出满射，因此得到 Target 所需的双射。",
+      "definitions": "对每个组号 g，取集合 T_g = {partition(g,s) | s ∈ Fin 3}。这就是组 g 的三个前缀下标。",
+      "dependencies": "使用 Fin k × Fin 3、Equiv 的单射性与满射性，以及三元集合的有限枚举。",
+      "hypotheses": "双射的单射性作用于整个有序对。即使两个槽的组号不同，若像相等，原有序对也相等。",
+      "nonvacuity": "k = 2 的两组三元集 {1, 3, 15} 与 {7, 31, 63} 对应的零基下标分别为 {0, 1, 3} 和 {2, 4, 5}。依次装入各组的三个槽即可得到双射。",
+      "quantifiers": "每个正整数 k 各存在一个双射，组号取遍 Fin k。对每个固定组号，槽号取遍 Fin 3。",
+      "scope_and_credit": "逐字证据在 README 第 5 行和 Target 第 5 行。刊本第 456 至 458 行规定 k 个互不相交的 N 元集合。用组号和槽号构造双射是随附 Lean 命题的表示方法。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最短前缀中唯一的组和为 11。素性的谓词应用到三项之和，其中允许数列首项 1 作为求和项。",
+      "clause": "prime-sum-in-every-triple",
+      "conclusion": "从双射生成的三元组具有与有限和相同的组和，所以 Lean 的逐组断言满足 Definition 3 的素性要求。反向编号任意合法分组时，槽的顺序对和无影响，原分组的每项素性条件遂成为对应组号上的 Nat.Prime。",
+      "definitions": "若一组的三个槽映到零基下标 i₀、i₁、i₂，求和就是 aᵢ₀₊₁ + aᵢ₁₊₁ + aᵢ₂₊₁。Nat.Prime 对这个自然数和断言通常的素性。",
+      "dependencies": "使用 Finset.univ.sum 的有限枚举、自然数加法交换律及 Nat.Prime。",
+      "hypotheses": "槽对应三个不同的前缀位置。每个序列值均为正数，因此自然数求和与刊本对整数序列的求和值相同。",
+      "nonvacuity": "k = 2 的示例组和为 19 与 101。19 无素因子 2 或 3，101 无素因子 2、3、5 或 7，均通过各自平方根以内的试除。",
+      "quantifiers": "同一个分组见证须满足 ∀ group : Fin k。对每个组，Finset.univ 恰好遍历该组的三个槽各一次。",
+      "scope_and_credit": "逐字证据在 README 第 5 行和 Target 第 6 至 8 行。每组元素之和须为素数来自 Greenfield 与 Greenfield 的 Definition 3 第 457 至 458 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4bd515e2f89a3e2dbcd6ba1d283b34dbceca5accba74abef49fc8cf8dae26d62",
+  "repository": "lean4human/L4H-20261215-021755-2641-MersenneNumbersHaveThirdOrderBertrandProperty",
+  "reviewer_operation": "site-review--X2i-l-UBHruVwY81wkhKz2E_WrSAxD1Hx-25z8FFCg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理审查回执 review-envelope.json 为 HTTP 200，正文与 review-context.json 相等。登记回执 registered-context.json 同为 HTTP 200，永久题号是 L4H-20261215-021755-2641-MersenneNumbersHaveThirdOrderBertrandProperty，冻结修订和登记的 publishedRevision 均为 1。README 第 1、5、9、13 行的标题、问句、来源及递推条件与登记正文、英文译文和准备件 publication.json 完全相同。两份登记的中英文文本相符。登记中的 leanStatement、准备件 publication.json 中解码的 leanStatement、准备目录的 Target.lean 与冻结 Target.lean 逐字节相等，均保留末尾换行。重算 Target SHA-256 为 9ed18785833882b91bc9f8207adbd7340cb028567be12a8976f5de83a44c8ac3。两份冻结文件的源码链接与准备件发布坐标均固定到 c30f6f2d958d6ca64fe88cf553e67d9217137b32。https://github.com/lean4human/L4H-20261215-021755-2641-MersenneNumbersHaveThirdOrderBertrandProperty/blob/c30f6f2d958d6ca64fe88cf553e67d9217137b32/README.md#L1-L13\n\n准备件 question.json 第 1 行指定 source.html 第 482 至 495 行。准备 brief 指向 journal-fixed-source-review-0536/greenfield-greenfield-conjecture-one-refutation/identity.json 所登记的同一篇刊本。该刊本保存件包含第 16 至 17 行刊头、第 24 至 39 行题名与两位作者、第 394 行 Conjectures 标题、第 452 至 458 行 Definition 3、第 482 至 495 行完整提问段、第 572 行 Bibliography、第 593 行刊载日期及第 599 至 600 行闭合标签。保存的 HTTP 200 头中 ETag 首段 5ebe 与 24254 字节相符。重算 HTML SHA-256 为 bc6f20f6365d9e51642b32e946773056c21232345cb82120695ce6324264ff2d，与 identity.json 相同。文章第 485 至 486 行给出递推与初值，第 490 至 492 行给出闭式并直接提出问题，第 492 至 495 行说明指数增长使此前的概率论证无法适用。随后第 499 行转入有限值域的另一问题。Definition 3 与提问段共同给出了本题的数列、阶数、前缀范围、分组条件和素性条件。https://cs.uwaterloo.ca/journals/JIS/green.html\n\n原文署名、登记 authors、参考来源 origin.proposers 和 priorCredit 一致，均归及 Lawrence E. Greenfield 与 Stephen J. Greenfield。二人提出该开放问题并给出递推闭式，刊本在该段留下三阶性质待定。随附实施件的贡献是双语题面及 Lean 命题。保存刊本的 identity.json 同时关联既有 Conjecture 1 的永久题号，其档案中的 Trureturing 声明 GreenfieldCBRefutation.result 针对多项式二元配对。第 471 至 472 行编号为 Conjecture 3 的陈述则针对全体正奇数的最终三阶性质。本题所用的全称前缀条件直接来自 Definition 3。这里的 supported 表示固定原文、归功与冻结命题的对应获得支持，数学核对依据是两种陈述之间的双向转换。https://cs.uwaterloo.ca/journals/JIS/green.html\n\n用所给 remark3Item2/remark3Item2/request.json 及同目录 response.json、after.json、disclosure.json 核对实际接受的格式。response.json 为 HTTP 200，after.json 显示 submitted 且修订由 1 变为 2，冻结源码版本与 Target 摘要一致。disclosure.json 的 outcome 为 accepted，objectId 对应返回记录。去掉 agentDisclosure 后，将请求按键排序、紧凑序列化为 UTF-8，再算 SHA-256，所得 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2 与 requestDigest 相同。响应正文以同一方法得到 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，与 responseDigest 相同。本证据沿用该请求的 review_scope、双语纯文字 reading、逐字 clauses、逐条数学审计字段以及 supported 和 matches 取值。本题的判定来自冻结材料的静态核对。",
+  "source_digest": "99cf8c3dfd6699980de44df98320413ff91c9bbdc4257716d641fc74d341749b",
+  "target_id": "proposition"
+}
